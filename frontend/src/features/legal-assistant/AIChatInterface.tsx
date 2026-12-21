@@ -96,6 +96,7 @@ const ChatWorkspace: React.FC<{ storageKey: string; compact?: boolean }> = ({ st
   const [lastFailedText, setLastFailedText] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, 'up' | 'down'>>({});
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -150,6 +151,10 @@ const ChatWorkspace: React.FC<{ storageKey: string; compact?: boolean }> = ({ st
   }, [isAuthenticated]);
 
   const activeThread = threads.find((th) => th.id === activeId) || threads[0];
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [activeThread.messages.length, isLoading]);
 
   const nextId = (prefix: string) => {
     idCounterRef.current += 1;
@@ -218,7 +223,7 @@ const ChatWorkspace: React.FC<{ storageKey: string; compact?: boolean }> = ({ st
     if (!isAuthenticated) {
       toast({
         title: 'Sign in required',
-        description: 'POST /api/v1/ai/chat requires an authenticated session.',
+        description: 'Please sign in to chat with the NyayaSetu AI Legal Assistant.',
         variant: 'info',
       });
       return;
@@ -331,7 +336,7 @@ const ChatWorkspace: React.FC<{ storageKey: string; compact?: boolean }> = ({ st
       const msg =
         err instanceof ApiError
           ? err.message
-          : 'Unable to reach AI legal service through Express.';
+          : 'Unable to reach the AI Legal Assistant right now. Please try again.';
       setLastFailedText(text);
       setThreads((prev) =>
         prev.map((th) =>
@@ -503,7 +508,7 @@ const ChatWorkspace: React.FC<{ storageKey: string; compact?: boolean }> = ({ st
         {!isAuthenticated && (
           <div className="px-4 py-2.5 bg-saffron-500/10 border-b border-saffron-500/20 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-medium text-foreground">
-              Sign in required to query <code className="font-mono">POST /api/v1/ai/chat/stream</code>.
+              Sign in to start a conversation and save your legal chat history.
             </span>
             <Button asChild size="sm" variant="default">
               <Link href="/login">
@@ -646,11 +651,12 @@ const ChatWorkspace: React.FC<{ storageKey: string; compact?: boolean }> = ({ st
                 <Bot className="w-4 h-4 text-saffron-500" />
               </div>
               <div className="px-3.5 py-2.5 rounded-xl bg-muted border border-border flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#138A52] animate-ping" />
-                <span>Streaming legal guidance...</span>
+                <span className="w-2 h-2 rounded-full bg-indiaGreen-600 animate-ping" />
+                <span>Preparing response...</span>
               </div>
             </div>
           )}
+          <div ref={messagesEndRef} />
         </div>
 
         <div className="p-3 border-t border-border bg-card space-y-2">

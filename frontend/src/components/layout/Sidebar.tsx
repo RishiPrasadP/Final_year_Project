@@ -15,11 +15,13 @@ import {
   LayoutDashboard,
   Scale,
   Settings,
+  Sparkles,
   User,
   UserCheck,
   X,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useNotificationStore } from '@/store/useNotificationStore';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -37,14 +39,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const pathname = usePathname();
   const { t } = useTranslation();
   const { user } = useAuthStore();
+  const { unreadCount } = useNotificationStore();
 
   const items = [
     { path: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
+    { path: '/dashboard/ai-assistant', label: t('nav.aiAssistant'), icon: Bot },
+    { path: '/dashboard/ai-studio', label: t('nav.aiStudio'), icon: Sparkles },
     { path: '/dashboard/cases', label: t('nav.cases'), icon: Scale },
     { path: '/dashboard/documents', label: t('nav.documents'), icon: FileText },
     { path: '/dashboard/consultations', label: t('nav.consultations'), icon: UserCheck },
-    { path: '/dashboard/ai-assistant', label: t('nav.aiAssistant'), icon: Bot },
-    { path: '/dashboard/notifications', label: t('nav.notifications'), icon: Bell },
+    { path: '/dashboard/notifications', label: t('nav.notifications'), icon: Bell, badge: unreadCount },
     { path: '/dashboard/profile', label: t('nav.profile'), icon: User },
     { path: '/dashboard/settings', label: t('nav.settings'), icon: Settings },
   ];
@@ -69,14 +73,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
             href={item.path}
             onClick={onClickLink}
             title={isCollapsed ? item.label : undefined}
-            className={`flex min-h-[44px] items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`relative flex min-h-[42px] items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               isActive
-                ? 'bg-navy-900 text-white dark:bg-saffron-500 dark:text-navy-950 font-semibold'
+                ? 'bg-navy-900 text-white dark:bg-saffron-500 dark:text-navy-950 font-semibold shadow-soft'
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted'
             } ${isCollapsed ? 'justify-center px-0' : ''}`}
           >
-            <Icon className="w-4 h-4 shrink-0" />
-            {!isCollapsed && <span className="truncate">{item.label}</span>}
+            <Icon className="w-[18px] h-[18px] shrink-0" />
+            {!isCollapsed && <span className="truncate flex-1">{item.label}</span>}
+            {!isCollapsed && item.badge && item.badge > 0 ? (
+              <span
+                className={`min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center ${
+                  isActive
+                    ? 'bg-saffron-400 text-navy-950 dark:bg-navy-900 dark:text-white'
+                    : 'bg-saffron-500/15 text-saffron-700 dark:text-saffron-300'
+                }`}
+              >
+                {item.badge}
+              </span>
+            ) : null}
           </Link>
         );
       })}
@@ -94,18 +109,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={onCloseMobile}
-              className="fixed inset-0 bg-navy-950/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-navy-950/60"
             />
             <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.22 }}
-              className="fixed top-0 left-0 bottom-0 w-[82vw] max-w-xs bg-card border-r border-border shadow-elevated flex flex-col"
+              className="fixed top-0 left-0 bottom-0 w-[84vw] max-w-xs bg-card border-r border-border shadow-elevated flex flex-col"
             >
               <div className="p-4 flex items-center justify-between border-b border-border">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-lg bg-navy-900 text-saffron-500 flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-navy-900 text-saffron-400 flex items-center justify-center">
                     <Scale className="w-4 h-4" />
                   </div>
                   <div>
@@ -119,7 +134,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   type="button"
                   onClick={onCloseMobile}
                   aria-label="Close workspace menu"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border hover:bg-muted"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border hover:bg-muted"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -131,10 +146,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <Link
                   href="/"
                   onClick={onCloseMobile}
-                  className="flex min-h-[44px] items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="flex min-h-[42px] items-center gap-2.5 px-3 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
                   <Home className="w-4 h-4" />
-                  <span>Back to Public Site</span>
+                  <span>Back to Public Website</span>
                 </Link>
               </div>
             </motion.aside>
@@ -150,15 +165,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         <div className="p-3 flex items-center justify-between border-b border-border">
           {!collapsed && (
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-1">
+            <span className="text-eyebrow text-muted-foreground px-1">
               Workspace
             </span>
           )}
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -170,7 +185,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <p className="text-[11px] uppercase font-bold tracking-wider text-saffron-400">
               {user.role} Account
             </p>
-            <p className="font-bold text-sm truncate mt-0.5">{user.name}</p>
+            <p className="font-semibold text-sm truncate mt-0.5">{user.name}</p>
             <p className="text-[11px] text-slate-300 truncate">{user.email}</p>
           </div>
         )}
@@ -181,7 +196,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Link
             href="/"
             title={collapsed ? 'Public Website' : undefined}
-            className={`flex min-h-[40px] items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted ${
+            className={`flex min-h-[40px] items-center gap-2.5 px-3 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors ${
               collapsed ? 'justify-center px-0' : ''
             }`}
           >

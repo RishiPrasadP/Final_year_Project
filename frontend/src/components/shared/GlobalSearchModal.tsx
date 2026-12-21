@@ -11,6 +11,7 @@ import {
   Mail,
   Scale,
   Search,
+  Sparkles,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -24,21 +25,27 @@ interface GlobalSearchModalProps {
 const QUICK_ROUTES = [
   {
     title: 'AI Legal Assistant',
-    category: 'Workspace',
+    category: 'AI Tools',
     path: '/dashboard/ai-assistant',
-    icon: <Bot className="w-4 h-4 text-saffron-500" />,
+    icon: <Bot className="w-4 h-4 text-saffron-600 dark:text-saffron-400" />,
   },
   {
-    title: 'Legal Document Studio & Vault',
+    title: 'Legal AI Studio',
+    category: 'AI Tools',
+    path: '/dashboard/ai-studio',
+    icon: <Sparkles className="w-4 h-4 text-indiaGreen-600 dark:text-indiaGreen-400" />,
+  },
+  {
+    title: 'Document Services & Vault',
     category: 'Workspace',
     path: '/dashboard/documents',
     icon: <FileText className="w-4 h-4 text-navy-900 dark:text-saffron-400" />,
   },
   {
-    title: 'Case Management & E-Filing',
+    title: 'Case Tracking & E-Filing',
     category: 'Workspace',
     path: '/dashboard/cases',
-    icon: <Scale className="w-4 h-4 text-[#138A52]" />,
+    icon: <Scale className="w-4 h-4 text-indiaGreen-600 dark:text-indiaGreen-400" />,
   },
   {
     title: 'Advocate Consultations',
@@ -50,13 +57,13 @@ const QUICK_ROUTES = [
     title: 'Legal Resources & Fundamental Rights',
     category: 'Public',
     path: '/legal-resources',
-    icon: <BookOpen className="w-4 h-4 text-saffron-500" />,
+    icon: <BookOpen className="w-4 h-4 text-saffron-600 dark:text-saffron-400" />,
   },
   {
     title: 'Templates & Downloads',
     category: 'Public',
     path: '/downloads',
-    icon: <Download className="w-4 h-4 text-[#138A52]" />,
+    icon: <Download className="w-4 h-4 text-indiaGreen-600 dark:text-indiaGreen-400" />,
   },
   {
     title: 'Contact & Support',
@@ -105,7 +112,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
       role="dialog"
       aria-modal="true"
       aria-label="Global portal search"
-      className="fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-20 px-4"
+      className="fixed inset-0 z-50 bg-navy-950/60 flex items-start justify-center pt-16 sm:pt-20 px-4"
       onClick={onClose}
     >
       <div
@@ -118,7 +125,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to AI Assistant, Document Studio, Cases, or Legal Resources..."
+            placeholder="Jump to AI Assistant, Legal AI Studio, Cases, or Resources..."
             className="w-full min-h-[40px] bg-transparent text-foreground outline-none placeholder:text-muted-foreground text-sm font-medium"
             autoFocus
           />
@@ -126,14 +133,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             type="button"
             onClick={onClose}
             aria-label="Close search modal"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted shrink-0"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="max-h-[60dvh] overflow-y-auto p-2">
-          <div className="px-3 py-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+          <div className="px-3 py-1.5 text-eyebrow text-muted-foreground">
             {query ? 'Matching Pages' : 'Quick Navigation'}
           </div>
           {filtered.length > 0 ? (
@@ -142,7 +149,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                 key={item.path}
                 type="button"
                 onClick={() => handleSelect(item.path)}
-                className="w-full min-h-[48px] flex items-center justify-between px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left group"
+                className="w-full min-h-[48px] flex items-center justify-between px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="h-9 w-9 rounded-lg bg-muted border border-border flex items-center justify-center shrink-0">

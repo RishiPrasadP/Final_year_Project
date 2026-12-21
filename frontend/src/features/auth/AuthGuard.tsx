@@ -30,8 +30,8 @@ export const AuthGuard: React.FC<{ children: React.ReactNode; title?: string }> 
 
   if (!isAuthenticated) {
     return (
-      <div className="max-w-lg mx-auto my-8 surface-card rounded-2xl p-6 sm:p-8 text-center space-y-5">
-        <div className="h-14 w-14 rounded-2xl bg-navy-900 text-saffron-500 flex items-center justify-center mx-auto">
+      <div className="max-w-lg mx-auto my-10 surface-card rounded-2xl p-6 sm:p-8 text-center space-y-5">
+        <div className="h-14 w-14 rounded-2xl bg-navy-900 text-saffron-400 flex items-center justify-center mx-auto shadow-soft">
           <Lock className="w-7 h-7" />
         </div>
         <div className="space-y-2">
@@ -40,8 +40,8 @@ export const AuthGuard: React.FC<{ children: React.ReactNode; title?: string }> 
             <span>Authentication Required</span>
           </div>
           <h1 className="text-h2 text-foreground">{title}</h1>
-          <p className="text-caption text-muted-foreground">
-            This workspace connects to protected FastAPI endpoints. Sign in with your registered credentials to continue.
+          <p className="text-body-sm text-muted-foreground">
+            Sign in with your NyayaSetu account to access your protected workspace, documents, cases, and AI tools.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1">

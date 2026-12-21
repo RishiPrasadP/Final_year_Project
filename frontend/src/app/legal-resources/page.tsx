@@ -33,7 +33,7 @@ export default function LegalResourcesPage() {
 
   const handleAiSearch = async () => {
     if (!isAuthenticated) {
-      toast({ title: 'Sign in required', description: 'Sign in to use FastAPI statutory retrieval.', variant: 'info' });
+      toast({ title: 'Sign in required', description: 'Sign in to use AI-powered statutory retrieval.', variant: 'info' });
       return;
     }
     if (search.trim().length < 2) {
@@ -78,7 +78,7 @@ export default function LegalResourcesPage() {
             setDbArticles(data);
           } else {
             setDbArticles(null);
-            setApiErrorNotice('No matching rows in MongoDB legal_documents; displaying curated statutory reference.');
+            setApiErrorNotice('No matching database articles found; showing curated statutory reference.');
           }
         }
       } catch (err) {
@@ -86,8 +86,8 @@ export default function LegalResourcesPage() {
           setDbArticles(null);
           setApiErrorNotice(
             err instanceof ApiError
-              ? `${err.message} — displaying curated statutory reference.`
-              : 'Backend unavailable — displaying curated statutory reference.',
+              ? `${err.message} — showing curated statutory reference.`
+              : 'Live database unavailable — showing curated statutory reference.',
           );
         }
       } finally {
@@ -109,7 +109,7 @@ export default function LegalResourcesPage() {
     if (article.id.startsWith('ref_')) {
       toast({
         title: 'Reference Entry',
-        description: 'Bookmarks sync for articles stored in MongoDB legal_documents.',
+        description: 'Bookmarks are available for articles stored in the platform library.',
         variant: 'info',
       });
       return;
@@ -279,7 +279,7 @@ export default function LegalResourcesPage() {
             </div>
             {loading && (
               <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Loader2 className="w-3.5 h-3.5 animate-spin" /> Syncing with FastAPI...
+                <Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading articles...
               </span>
             )}
           </div>

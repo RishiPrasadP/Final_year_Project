@@ -27,7 +27,7 @@ export default function ContactPage() {
     setSubmitted(true);
     toast({
       title: 'Inquiry Prepared',
-      description: 'Copy or email your inquiry details — backend /contact API is not yet configured.',
+      description: 'Your message summary is ready to copy or share with our support team.',
       variant: 'info',
     });
   };
@@ -40,7 +40,7 @@ export default function ContactPage() {
         </span>
         <h1 className="text-h1 text-foreground">Contact NyayaSetu</h1>
         <p className="text-body text-muted-foreground">
-          Questions about platform features, accessibility, or API integration? Reach out or consult national legal aid helplines below.
+          Questions about platform features, accessibility, or legal resources? Prepare an inquiry below or contact national legal aid helplines.
         </p>
       </div>
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
           <div className="p-3.5 rounded-xl bg-muted/70 border border-border text-xs text-muted-foreground flex items-start gap-2">
             <Info className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" />
             <span>
-              Note: NyayaSetu is an independent legal technology platform. The current FastAPI backend does not expose a `/contact` endpoint; submitting prepares a local summary you can copy or send directly.
+              NyayaSetu is an independent legal technology platform. Submitting this form prepares a local inquiry summary for you to review and share.
             </span>
           </div>
 
@@ -132,7 +132,7 @@ export default function ContactPage() {
                 <Mail className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-foreground">Support Email</p>
-                  <p>support@nyayasetu.example</p>
+                  <p>support@nyayasetu.org</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">

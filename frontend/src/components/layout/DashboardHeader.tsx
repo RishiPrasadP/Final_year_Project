@@ -39,7 +39,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
             type="button"
             onClick={onOpenMobileSidebar}
             aria-label="Open workspace navigation"
-            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card hover:bg-muted shrink-0"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card hover:bg-muted shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -48,12 +48,15 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
             href="/dashboard"
             className="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl p-1"
           >
-            <div className="h-9 w-9 rounded-lg bg-navy-900 text-saffron-500 flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-navy-900 text-saffron-400 flex items-center justify-center shrink-0">
               <Scale className="w-4 h-4" />
             </div>
             <div className="truncate">
               <span className="font-display font-extrabold text-base text-foreground block truncate">
-                NyayaSetu Workspace
+                NyayaSetu
+              </span>
+              <span className="text-[11px] text-muted-foreground hidden sm:block truncate">
+                {user ? `${user.role.charAt(0).toUpperCase() + user.role.slice(1)} Workspace` : 'Workspace'}
               </span>
             </div>
           </Link>
@@ -64,7 +67,8 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
             type="button"
             onClick={onOpenSearch}
             aria-label={t('common.search')}
-            className="inline-flex h-11 items-center gap-2 px-3 rounded-xl border border-border bg-card hover:bg-muted text-xs font-medium text-muted-foreground"
+            title={`${t('common.search')} (Ctrl+K)`}
+            className="inline-flex h-10 w-10 sm:w-auto items-center justify-center gap-2 sm:px-3 rounded-xl border border-border bg-card hover:bg-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             <Search className="w-4 h-4" />
             <span className="hidden md:inline">{t('common.search')}</span>
@@ -78,11 +82,11 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
               <Link
                 href="/dashboard/notifications"
                 aria-label={t('nav.notifications')}
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card hover:bg-muted"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card hover:bg-muted transition-colors"
               >
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-saffron-500 text-navy-950 text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-saffron-500 text-navy-950 text-[10px] font-bold flex items-center justify-center shadow-soft">
                     {unreadCount}
                   </span>
                 )}
@@ -91,10 +95,10 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
               <Link
                 href="/dashboard/profile"
                 aria-label={t('nav.profile')}
-                className="hidden sm:inline-flex h-11 items-center gap-2 px-3 rounded-xl border border-border bg-card hover:bg-muted text-xs font-semibold"
+                className="hidden sm:inline-flex h-10 items-center gap-2 px-3 rounded-xl border border-border bg-card hover:bg-muted text-xs font-semibold transition-colors"
               >
-                <User className="w-4 h-4 text-[#138A52]" />
-                <span className="max-w-[100px] truncate">{user?.name}</span>
+                <User className="w-4 h-4 text-indiaGreen-600 dark:text-indiaGreen-400" />
+                <span className="max-w-[110px] truncate">{user?.name}</span>
               </Link>
 
               <button
@@ -102,7 +106,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
                 onClick={handleLogout}
                 aria-label={t('nav.logout')}
                 title={t('nav.logout')}
-                className="hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card hover:bg-destructive/10 hover:text-[#D64545]"
+                className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card hover:bg-destructive/10 hover:text-[#C53939] transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>

@@ -190,7 +190,7 @@ function ConsultationsWorkspace() {
           <UserCheck className="w-8 h-8 text-muted-foreground mx-auto" />
           <h2 className="text-h3 text-foreground">No Advocates Found</h2>
           <p className="text-caption text-muted-foreground max-w-md mx-auto">
-            No registered advocate records matched your filter in MongoDB.
+            No registered advocate profiles matched your current filters.
           </p>
         </div>
       ) : (
@@ -310,7 +310,7 @@ function ConsultationsWorkspace() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Schedule Consultation</DialogTitle>
-            <DialogDescription>Submits to POST /api/v1/consultations</DialogDescription>
+            <DialogDescription>Request an appointment slot with this advocate.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleBookConsultation} className="space-y-4">
             <div className="space-y-1.5">

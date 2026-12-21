@@ -1,5 +1,11 @@
+export { Breadcrumbs, type BreadcrumbItem } from '@/components/shared/Breadcrumbs';
+export { EmptyState } from '@/components/shared/EmptyState';
+export { ErrorState } from '@/components/shared/ErrorState';
 export { GlobalSearchModal } from '@/components/shared/GlobalSearchModal';
 export { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+export { MotionReveal } from '@/components/shared/MotionReveal';
+export { PageHeader } from '@/components/shared/PageHeader';
+export { Pagination } from '@/components/shared/Pagination';
 export { StatCard } from '@/components/shared/StatCard';
 export { StatusBadge } from '@/components/shared/StatusBadge';
 export { ThemeToggle } from '@/components/shared/ThemeToggle';

@@ -37,7 +37,7 @@ function ProfileForm({
         mobile: mobile.trim() || undefined,
         address: address.trim() || undefined,
       });
-      setSavedMsg('Profile saved via PATCH /api/v1/users/me.');
+      setSavedMsg('Your profile information has been saved.');
       toast({ title: 'Profile Updated', variant: 'success' });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to update profile.');

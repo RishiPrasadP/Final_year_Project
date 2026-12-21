@@ -40,16 +40,16 @@ export default function AboutPage() {
         <div className="pt-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
             <Activity className="w-4 h-4 text-saffron-400" />
-            <span>FastAPI Backend Health:</span>
-            {backendStatus === 'checking' && <span className="text-slate-300">Checking /health...</span>}
+            <span>Platform Service Status:</span>
+            {backendStatus === 'checking' && <span className="text-slate-300">Checking connectivity...</span>}
             {backendStatus === 'online' && (
               <span className="inline-flex items-center gap-1 text-indiaGreen-300 font-bold">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Connected
+                <CheckCircle2 className="w-3.5 h-3.5" /> Operational
               </span>
             )}
             {backendStatus === 'offline' && (
               <span className="inline-flex items-center gap-1 text-saffron-300 font-bold">
-                <XCircle className="w-3.5 h-3.5" /> Unreachable ({apiClient.baseUrl})
+                <XCircle className="w-3.5 h-3.5" /> Currently Unavailable
               </span>
             )}
           </div>
@@ -71,9 +71,9 @@ export default function AboutPage() {
           <div className="h-11 w-11 rounded-xl bg-[#138A52]/10 text-[#138A52] dark:text-indiaGreen-400 flex items-center justify-center">
             <Database className="w-5 h-5" />
           </div>
-          <h2 className="text-h3 text-foreground">FastAPI &amp; MongoDB Atlas</h2>
+          <h2 className="text-h3 text-foreground">Modern Legal Architecture</h2>
           <p className="text-caption text-muted-foreground">
-            Next.js App Router frontend connected directly to the existing Python FastAPI REST API and GridFS vault.
+            Built on Next.js, Express.js, MongoDB, and a dedicated Python FastAPI AI service for reliable, scalable legal workflows.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function AboutPage() {
           </div>
           <h2 className="text-h3 text-foreground">Accessible &amp; Multilingual</h2>
           <p className="text-caption text-muted-foreground">
-            WCAG 2.2 AA conscious design with light/dark themes and English, Tamil, and Hindi localization.
+            Accessible design with light and dark themes plus full English, Tamil, and Hindi language support.
           </p>
         </div>
       </section>

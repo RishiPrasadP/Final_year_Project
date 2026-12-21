@@ -143,9 +143,9 @@ export default function RegisterPage() {
         </Tabs>
 
         <div className="p-3 rounded-xl bg-muted/60 border border-border text-xs text-muted-foreground flex items-start gap-2">
-          <Info className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" />
+          <Info className="w-4 h-4 text-saffron-600 dark:text-saffron-400 shrink-0 mt-0.5" />
           <span>
-            Administrator accounts are provisioned on the backend database (`POST /auth/register/admin` is not publicly exposed).
+            Administrator accounts are provisioned separately and are not available through public self-registration.
           </span>
         </div>
 

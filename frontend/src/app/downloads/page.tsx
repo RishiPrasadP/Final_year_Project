@@ -45,7 +45,7 @@ export default function DownloadsPage() {
         <Button asChild variant="outline" size="sm">
           <Link href="/dashboard/documents">
             <FolderLock className="w-4 h-4" />
-            <span>Open Document Studio</span>
+            <span>Open Document Services</span>
           </Link>
         </Button>
       </div>
@@ -53,9 +53,9 @@ export default function DownloadsPage() {
       <div className="p-4 rounded-2xl bg-muted/60 border border-border flex items-start gap-3 text-xs text-muted-foreground">
         <Info className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" />
         <p>
-          These public templates download locally as plain-text drafts. For authenticated case uploads and SHA-256 hashed GridFS storage, open{' '}
+          These public templates download locally as plain-text drafts. For authenticated uploads and SHA-256 verified storage, open{' '}
           <Link href="/dashboard/documents" className="font-bold text-foreground underline">
-            Document Studio
+            Document Services
           </Link>
           .
         </p>

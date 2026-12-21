@@ -238,10 +238,10 @@ function CasesWorkspace() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-h1 text-foreground">Case Management &amp; E-Filing</h1>
-          <p className="text-caption text-muted-foreground">
-            Track case timelines, hearing schedules, and BNSS Section 173 e-complaints
-          </p>
+            <h1 className="text-h1 text-foreground">Case Tracking &amp; E-Filing</h1>
+            <p className="text-body-sm text-muted-foreground">
+              Track case timelines, hearing schedules, and BNSS Section 173 e-complaints
+            </p>
         </div>
         <div className="flex items-center gap-2">
           <Button type="button" variant="outline" size="sm" onClick={() => void loadData()} disabled={loading}>
@@ -450,7 +450,7 @@ function CasesWorkspace() {
                   <span>5-Step E-Complaint Wizard</span>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Step {wizardStep} of 5 · Saves to <code className="font-mono">/api/v1/complaints</code>
+                  Step {wizardStep} of 5 · Guided complaint preparation
                 </p>
               </div>
 
@@ -626,7 +626,7 @@ function CasesWorkspace() {
             </div>
           ) : (
             <div className="p-4 rounded-xl bg-muted/60 border border-border text-xs text-muted-foreground">
-              Submitting complaints via <code className="font-mono">POST /api/v1/complaints</code> is restricted to client accounts on the backend.
+              Filing new e-complaints is available for citizen accounts only.
             </div>
           )}
 
@@ -668,7 +668,7 @@ function CasesWorkspace() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>Register New Court Case</DialogTitle>
-            <DialogDescription>Submits to POST /api/v1/cases</DialogDescription>
+            <DialogDescription>Add a new case record to your workspace docket.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreateCase} className="space-y-3">
             <div className="space-y-1">

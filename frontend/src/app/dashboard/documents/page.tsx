@@ -381,9 +381,9 @@ function DocumentsWorkspace() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-h1 text-foreground">Legal Document Studio</h1>
-          <p className="text-caption text-muted-foreground">
-            Upload, analyze (PDF/DOCX/TXT), summarize, translate, and draft confidential legal documents
+          <h1 className="text-h1 text-foreground">Document Services &amp; Vault</h1>
+          <p className="text-body-sm text-muted-foreground">
+            Upload, preview, analyze (PDF, DOCX, TXT), summarize, translate, and draft legal documents
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -447,7 +447,7 @@ function DocumentsWorkspace() {
                     Drag &amp; drop PDF, DOCX, TXT, PNG, or JPG
                   </h2>
                   <p className="text-xs text-muted-foreground">
-                    PDF/DOCX/JPG/PNG hash to SHA-256 Vault; PDF/DOCX/TXT support FastAPI Document Analysis.
+                    Vault storage supports PDF, DOCX, PNG, and JPG (up to 50 MB) with SHA-256 verification. AI Document Analysis supports PDF, DOCX, and TXT (up to 15 MB).
                   </p>
                 </div>
                 <input
@@ -599,7 +599,7 @@ function DocumentsWorkspace() {
                     <p>
                       Selected file: <strong className="text-foreground">{selectedLocalFile.name}</strong>
                     </p>
-                    <p>Click <strong>Analyze with AI</strong> on the left to extract clauses, parties, dates, and risks via FastAPI.</p>
+                    <p>Click <strong>Analyze with AI</strong> on the left to extract clauses, parties, dates, and potential risks.</p>
                   </div>
                 )}
 
@@ -661,8 +661,8 @@ function DocumentsWorkspace() {
                     <Sparkles className="w-4 h-4 text-saffron-500" />
                     <span>Document Summarization</span>
                   </h2>
-                  <span className="px-2 py-0.5 rounded bg-muted text-[11px] font-semibold text-muted-foreground">
-                    POST /api/v1/ai/documents/summarize
+                  <span className="px-2.5 py-0.5 rounded-full bg-navy-50 dark:bg-navy-800 text-[11px] font-semibold text-navy-900 dark:text-saffron-400">
+                    AI Powered
                   </span>
                 </div>
 
@@ -908,8 +908,8 @@ function DocumentsWorkspace() {
                   Translate legal notices, provisions, and clauses across English ↔ Hindi and English ↔ Tamil
                 </p>
               </div>
-              <span className="px-2 py-0.5 rounded bg-muted text-[11px] font-semibold text-muted-foreground">
-                POST /api/v1/ai/translate
+              <span className="px-2.5 py-0.5 rounded-full bg-navy-50 dark:bg-navy-800 text-[11px] font-semibold text-navy-900 dark:text-saffron-400">
+                EN · HI · TA
               </span>
             </div>
 
@@ -991,7 +991,7 @@ function DocumentsWorkspace() {
           <DialogHeader>
             <DialogTitle>Document Metadata &amp; Integrity</DialogTitle>
             <DialogDescription>
-              Returned by GET /api/v1/documents/{metaModalDoc?.id}/download
+              SHA-256 integrity checksum and secure vault details
             </DialogDescription>
           </DialogHeader>
           {metaModalDoc && (
@@ -1002,7 +1002,7 @@ function DocumentsWorkspace() {
                 <span>SHA-256 Checksum Verified</span>
               </p>
               <p><strong>Filename:</strong> {metaModalDoc.title}</p>
-              <p><strong>GridFS ID:</strong> <code className="font-mono break-all">{metaModalDoc.gridfs_file_id}</code></p>
+              <p><strong>Storage ID:</strong> <code className="font-mono break-all">{metaModalDoc.gridfs_file_id}</code></p>
               <p><strong>SHA-256:</strong> <code className="font-mono break-all">{metaModalDoc.checksum}</code></p>
               <p><strong>MIME Type:</strong> {metaModalDoc.mime_type}</p>
               <p><strong>Size:</strong> {metaModalDoc.size_bytes} bytes</p>

@@ -42,7 +42,7 @@ function SettingsWorkspace() {
     try {
       const nextTokens = await apiClient.auth.refresh(tokens.refresh_token);
       if (user) setSession({ user, tokens: nextTokens });
-      setFeedback('Access and refresh tokens rotated via POST /api/v1/auth/refresh.');
+      setFeedback('Your session security tokens have been rotated.');
       toast({ title: 'Session Refreshed', variant: 'success' });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Token refresh failed.');
@@ -67,7 +67,7 @@ function SettingsWorkspace() {
       });
       setCurrentPassword('');
       setNewPassword('');
-      setFeedback('Password updated via PATCH /api/v1/users/password.');
+      setFeedback('Your password has been updated successfully.');
       toast({ title: 'Password Updated', variant: 'success' });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to update password.');
@@ -137,7 +137,7 @@ function SettingsWorkspace() {
           </h2>
 
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Sessions use HS256 JWT tokens issued by Express.js with MongoDB token revocation on logout.
+            Sessions are protected with short-lived access tokens and secure token revocation when you sign out.
           </p>
 
           <div className="flex flex-col gap-2.5">

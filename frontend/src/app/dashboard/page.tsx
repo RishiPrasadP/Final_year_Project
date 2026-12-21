@@ -4,16 +4,15 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import {
-  AlertCircle,
   ArrowRight,
   Bell,
   Bot,
   Calendar,
-  FilePlus,
   FileText,
   RefreshCw,
   Scale,
   ShieldCheck,
+  Sparkles,
   User,
   UserCheck,
 } from 'lucide-react';
@@ -22,8 +21,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useNotificationStore } from '@/store/useNotificationStore';
 import type { ActivityRecord, CaseRecord, ComplaintRecord, DashboardMetrics, DocumentRecord } from '@/types';
 import { AuthGuard } from '@/features/auth/AuthGuard';
-import { StatCard } from '@/components/shared/StatCard';
-import { StatusBadge } from '@/components/shared/StatusBadge';
+import { EmptyState, ErrorState, StatCard, StatusBadge } from '@/components/shared';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 
@@ -61,7 +59,7 @@ function DashboardContent() {
         setComplaints(myComplaints);
       }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Unable to load dashboard data from Express backend.');
+      setError(err instanceof ApiError ? err.message : 'Unable to load your workspace data right now.');
     } finally {
       setLoading(false);
     }
@@ -93,47 +91,74 @@ function DashboardContent() {
         href: a.resource_type === 'document' ? '/dashboard/documents' : '/dashboard/cases',
       }));
     }
-    const items: Array<{ id: string; title: string; subtitle: string; date: string; href: string }> = [];
-    cases.slice(0, 3).forEach((c) => {
-      items.push({
-        id: `case_${c.id}`,
-        title: `Case ${c.case_number}: ${c.title}`,
-        subtitle: `Status: ${c.status.replace(/_/g, ' ')}`,
-        date: new Date(c.filing_date).toLocaleDateString('en-IN'),
-        href: '/dashboard/cases',
-      });
-    });
-    return items;
+    return cases.slice(0, 3).map((c) => ({
+      id: `case_${c.id}`,
+      title: `Case ${c.case_number}: ${c.title}`,
+      subtitle: `Status: ${c.status.replace(/_/g, ' ')}`,
+      date: new Date(c.filing_date).toLocaleDateString('en-IN'),
+      href: '/dashboard/cases',
+    }));
   }, [activityLogs, cases]);
+
+  const quickActionCards = [
+    {
+      title: 'AI Legal Assistant',
+      desc: 'Ask statutory questions in English, Tamil, or Hindi.',
+      href: '/dashboard/ai-assistant',
+      icon: <Bot className="w-5 h-5 text-saffron-600 dark:text-saffron-400" />,
+      bg: 'bg-saffron-500/10',
+    },
+    {
+      title: 'Legal AI Studio',
+      desc: 'Analyze, summarize, draft, translate & research.',
+      href: '/dashboard/ai-studio',
+      icon: <Sparkles className="w-5 h-5 text-indiaGreen-600 dark:text-indiaGreen-400" />,
+      bg: 'bg-indiaGreen-600/10',
+    },
+    {
+      title: 'Document Services',
+      desc: 'Upload and manage SHA-256 verified files.',
+      href: '/dashboard/documents',
+      icon: <FileText className="w-5 h-5 text-navy-900 dark:text-slate-200" />,
+      bg: 'bg-navy-50 dark:bg-navy-800',
+    },
+    {
+      title: 'Advocate Consultations',
+      desc: 'Browse registered advocates and request slots.',
+      href: '/dashboard/consultations',
+      icon: <UserCheck className="w-5 h-5 text-indiaGreen-600 dark:text-indiaGreen-400" />,
+      bg: 'bg-indiaGreen-600/10',
+    },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Welcome Header */}
-      <section className="rounded-2xl bg-navy-900 text-white p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      {/* Welcome Banner */}
+      <section className="rounded-2xl bg-navy-900 text-white p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-card">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-saffron-400 text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-saffron-300 text-xs font-semibold capitalize">
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{user?.role} Workspace</span>
           </div>
           <h1 className="text-h1 text-white">
             {t('dashboards.welcome')} {user?.name}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-body-sm text-slate-300">
             {user?.court ? `${user.court} · ` : ''}
             {user?.bar_council_id ? `Bar ID: ${user.bar_council_id} · ` : ''}
             {user?.official_id ? `Official ID: ${user.official_id} · ` : ''}
-            Live summary synchronized with the FastAPI backend.
+            Your cases, documents, notifications, and AI tools in one place.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2.5 shrink-0">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => void loadDashboard()}
             disabled={loading}
-            className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+            className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:text-white"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -145,27 +170,40 @@ function DashboardContent() {
             </Link>
           </Button>
           <Button asChild variant="green" size="sm">
-            <Link href="/dashboard/cases">
-              <FilePlus className="w-4 h-4" />
-              <span>{t('nav.cases')}</span>
+            <Link href="/dashboard/ai-studio">
+              <Sparkles className="w-4 h-4" />
+              <span>AI Studio</span>
             </Link>
           </Button>
         </div>
       </section>
 
       {error && (
-        <div role="alert" className="p-4 rounded-xl bg-[#D64545]/10 border border-[#D64545]/30 text-[#D64545] text-xs flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{error}</span>
-          </span>
-          <Button type="button" variant="outline" size="sm" onClick={() => void loadDashboard()}>
-            {t('common.retry')}
-          </Button>
-        </div>
+        <ErrorState message={error} onRetry={() => void loadDashboard()} retryLabel={t('common.retry')} />
       )}
 
-      {/* KPI Row (Real Backend Data + Skeletons) */}
+      {/* Quick Action Cards */}
+      <section aria-label="Quick actions" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {quickActionCards.map((action) => (
+          <Link
+            key={action.href}
+            href={action.href}
+            className="surface-card-interactive rounded-2xl p-4 flex items-start gap-3.5 group"
+          >
+            <div className={`h-10 w-10 rounded-xl ${action.bg} flex items-center justify-center shrink-0`}>
+              {action.icon}
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-sm font-semibold text-foreground group-hover:text-navy-900 dark:group-hover:text-saffron-400 transition-colors truncate">
+                {action.title}
+              </p>
+              <p className="text-xs text-muted-foreground leading-snug">{action.desc}</p>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      {/* KPI Row (Real Backend Counts) */}
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <Skeleton className="h-28 rounded-2xl" />
@@ -184,13 +222,13 @@ function DashboardContent() {
                 ? metrics?.total_cases ?? cases.length
                 : metrics?.assigned_cases ?? cases.length
             }
-            subtitle="Database count"
+            subtitle="Active records"
             icon={<Scale className="w-5 h-5" />}
           />
           <StatCard
             title="Documents"
             value={documents.length}
-            subtitle="SHA-256 GridFS vault"
+            subtitle="SHA-256 verified vault"
             icon={<FileText className="w-5 h-5" />}
           />
           <StatCard
@@ -215,21 +253,23 @@ function DashboardContent() {
                 : metrics?.unread_notifications ?? unreadCount
             }
             isPositive={false}
-            subtitle={user?.role === 'client' ? `${complaints.length} complaints` : 'Live count'}
+            subtitle={user?.role === 'client' ? `${complaints.length} complaints` : 'Current count'}
             icon={<Bell className="w-5 h-5" />}
           />
         </div>
       )}
 
-      {/* Main Responsive Grid */}
+      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Columns: Case Overview, Document Overview, Recent Activity */}
         <div className="lg:col-span-2 space-y-6">
           {/* Case Overview */}
           <div className="surface-card rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-h3 text-foreground">{t('dashboards.caseOverview')}</h2>
-              <Link href="/dashboard/cases" className="text-xs font-semibold text-navy-900 dark:text-saffron-400 hover:underline inline-flex items-center gap-1">
+              <Link
+                href="/dashboard/cases"
+                className="text-xs font-semibold text-navy-900 dark:text-saffron-400 hover:underline inline-flex items-center gap-1"
+              >
                 <span>{t('common.viewAll')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -241,19 +281,23 @@ function DashboardContent() {
                 <Skeleton className="h-16 rounded-xl" />
               </div>
             ) : cases.length === 0 ? (
-              <div className="p-6 rounded-xl bg-muted/50 border border-border text-center space-y-2">
-                <Scale className="w-7 h-7 text-muted-foreground mx-auto" />
-                <p className="text-sm font-semibold text-foreground">{t('dashboards.noCases')}</p>
-                <p className="text-xs text-muted-foreground">
-                  Open Cases &amp; E-Filing to view assigned matters or submit a complaint.
-                </p>
-              </div>
+              <EmptyState
+                icon={<Scale className="w-5 h-5" />}
+                title={t('dashboards.noCases')}
+                description="Open Case Tracking to view assigned matters or prepare a structured e-complaint."
+                action={
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/dashboard/cases">Open Case Tracking</Link>
+                  </Button>
+                }
+              />
             ) : (
               <div className="space-y-3">
-                {cases.slice(0, 3).map((c) => (
-                  <div
+                {cases.slice(0, 4).map((c) => (
+                  <Link
                     key={c.id}
-                    className="p-4 rounded-xl border border-border bg-background flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    href="/dashboard/cases"
+                    className="p-4 rounded-xl border border-border bg-background hover:bg-muted/50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
                       <span className="text-xs font-mono font-bold text-saffron-600 dark:text-saffron-400">
@@ -265,7 +309,7 @@ function DashboardContent() {
                       </p>
                     </div>
                     <StatusBadge status={c.status} />
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -275,8 +319,11 @@ function DashboardContent() {
           <div className="surface-card rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-h3 text-foreground">{t('dashboards.documentOverview')}</h2>
-              <Link href="/dashboard/documents" className="text-xs font-semibold text-navy-900 dark:text-saffron-400 hover:underline inline-flex items-center gap-1">
-                <span>Open Studio</span>
+              <Link
+                href="/dashboard/documents"
+                className="text-xs font-semibold text-navy-900 dark:text-saffron-400 hover:underline inline-flex items-center gap-1"
+              >
+                <span>Open Services</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -284,16 +331,19 @@ function DashboardContent() {
             {loading ? (
               <Skeleton className="h-24 rounded-xl" />
             ) : documents.length === 0 ? (
-              <div className="p-6 rounded-xl bg-muted/50 border border-border text-center space-y-2">
-                <FileText className="w-7 h-7 text-muted-foreground mx-auto" />
-                <p className="text-sm font-semibold text-foreground">{t('dashboards.noDocuments')}</p>
-                <p className="text-xs text-muted-foreground">
-                  Upload PDFs, images, or DOCX files in Legal Document Studio.
-                </p>
-              </div>
+              <EmptyState
+                icon={<FileText className="w-5 h-5" />}
+                title={t('dashboards.noDocuments')}
+                description="Upload PDF, DOCX, PNG, or JPG files to store them with SHA-256 verification."
+                action={
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/dashboard/documents">Upload Document</Link>
+                  </Button>
+                }
+              />
             ) : (
               <div className="divide-y divide-border">
-                {documents.slice(0, 3).map((doc) => (
+                {documents.slice(0, 4).map((doc) => (
                   <div key={doc.id} className="py-3 flex items-center justify-between gap-3 text-xs">
                     <div className="min-w-0">
                       <p className="font-semibold text-sm text-foreground truncate">{doc.title}</p>
@@ -301,7 +351,7 @@ function DashboardContent() {
                         {(doc.size_bytes / 1024).toFixed(1)} KB · SHA-256 {doc.checksum.slice(0, 14)}...
                       </p>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-[#168653]/10 text-[#168653] dark:text-indiaGreen-300 font-semibold shrink-0">
+                    <span className="px-2 py-0.5 rounded-md bg-indiaGreen-600/10 text-indiaGreen-700 dark:text-indiaGreen-300 font-semibold shrink-0">
                       v{doc.version}
                     </span>
                   </div>
@@ -314,18 +364,18 @@ function DashboardContent() {
           <div className="surface-card rounded-2xl p-6 space-y-4">
             <h2 className="text-h3 text-foreground">{t('dashboards.recentActivity')}</h2>
             {recentActivity.length === 0 ? (
-              <p className="text-xs text-muted-foreground">No recent activity recorded yet.</p>
+              <p className="text-xs text-muted-foreground">No recent activity has been recorded yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {recentActivity.map((act) => (
                   <Link
                     key={act.id}
                     href={act.href}
-                    className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border hover:bg-muted transition-colors text-xs"
+                    className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border hover:bg-muted/60 transition-colors text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-foreground truncate">{act.title}</p>
-                      <p className="text-muted-foreground truncate">{act.subtitle}</p>
+                      <p className="font-semibold text-foreground capitalize truncate">{act.title}</p>
+                      <p className="text-muted-foreground capitalize truncate">{act.subtitle}</p>
                     </div>
                     <span className="text-muted-foreground shrink-0">{act.date}</span>
                   </Link>
@@ -335,22 +385,22 @@ function DashboardContent() {
           </div>
         </div>
 
-        {/* Right Column: Profile, Upcoming Hearings, Notifications, Quick Actions */}
+        {/* Right Column */}
         <div className="space-y-6">
-          {/* User Profile Card */}
-          <div className="surface-card rounded-2xl p-5 space-y-3">
+          {/* Profile Summary */}
+          <div className="surface-card rounded-2xl p-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-xl bg-navy-900 text-saffron-500 flex items-center justify-center font-bold">
+              <div className="h-11 w-11 rounded-xl bg-navy-900 text-saffron-400 flex items-center justify-center font-bold shrink-0">
                 <User className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="font-bold text-sm text-foreground truncate">{user?.name}</p>
+                <p className="font-semibold text-sm text-foreground truncate">{user?.name}</p>
                 <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
               </div>
             </div>
-            <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
-              <span className="capitalize font-semibold text-[#138A52] dark:text-indiaGreen-400">
-                {user?.role} role
+            <div className="pt-3 border-t border-border flex items-center justify-between text-xs">
+              <span className="capitalize font-semibold text-indiaGreen-700 dark:text-indiaGreen-400">
+                {user?.role} account
               </span>
               <Link href="/dashboard/profile" className="font-semibold text-navy-900 dark:text-saffron-400 hover:underline">
                 Manage Profile →
@@ -361,7 +411,7 @@ function DashboardContent() {
           {/* Upcoming Hearings */}
           <div className="surface-card rounded-2xl p-5 space-y-3">
             <h2 className="text-h3 text-foreground flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-saffron-500" />
+              <Calendar className="w-4 h-4 text-saffron-600 dark:text-saffron-400" />
               <span>{t('dashboards.upcomingHearings')}</span>
             </h2>
             {upcomingHearings.length === 0 ? (
@@ -369,7 +419,7 @@ function DashboardContent() {
             ) : (
               <div className="space-y-2.5 text-xs">
                 {upcomingHearings.map((c) => (
-                  <div key={c.id} className="p-3 rounded-xl bg-muted/50 border border-border">
+                  <div key={c.id} className="p-3 rounded-xl bg-muted/40 border border-border">
                     <p className="font-mono font-bold text-saffron-600 dark:text-saffron-400">
                       {new Date(c.next_hearing!).toLocaleDateString('en-IN', {
                         day: '2-digit',
@@ -385,14 +435,14 @@ function DashboardContent() {
             )}
           </div>
 
-          {/* Notifications Widget */}
+          {/* Notifications */}
           <div className="surface-card rounded-2xl p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-h3 text-foreground flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#138A52]" />
+                <Bell className="w-4 h-4 text-indiaGreen-600 dark:text-indiaGreen-400" />
                 <span>{t('nav.notifications')}</span>
               </h2>
-              <Link href="/dashboard/notifications" className="text-xs font-semibold hover:underline">
+              <Link href="/dashboard/notifications" className="text-xs font-semibold text-navy-900 dark:text-saffron-400 hover:underline">
                 {t('common.viewAll')}
               </Link>
             </div>
@@ -401,32 +451,13 @@ function DashboardContent() {
             ) : (
               <div className="space-y-2 text-xs">
                 {notifications.slice(0, 3).map((n) => (
-                  <div key={n.id} className="p-3 rounded-xl bg-muted/50 border border-border">
+                  <div key={n.id} className="p-3 rounded-xl bg-muted/40 border border-border">
                     <p className="font-semibold text-foreground">{n.title}</p>
                     <p className="text-muted-foreground line-clamp-2 mt-0.5">{n.message}</p>
                   </div>
                 ))}
               </div>
             )}
-          </div>
-
-          {/* Quick Actions */}
-          <div className="surface-card rounded-2xl p-5 space-y-2.5">
-            <h2 className="text-h3 text-foreground">{t('dashboards.quickActions')}</h2>
-            <div className="space-y-2 text-xs font-semibold">
-              <Link href="/dashboard/ai-assistant" className="flex min-h-[44px] items-center justify-between px-3.5 rounded-xl bg-muted/60 hover:bg-muted border border-border">
-                <span>Ask AI Legal Assistant</span>
-                <Bot className="w-4 h-4 text-saffron-500" />
-              </Link>
-              <Link href="/dashboard/documents" className="flex min-h-[44px] items-center justify-between px-3.5 rounded-xl bg-muted/60 hover:bg-muted border border-border">
-                <span>Upload / Draft Document</span>
-                <FileText className="w-4 h-4 text-navy-900 dark:text-saffron-400" />
-              </Link>
-              <Link href="/dashboard/consultations" className="flex min-h-[44px] items-center justify-between px-3.5 rounded-xl bg-muted/60 hover:bg-muted border border-border">
-                <span>Find an Advocate</span>
-                <UserCheck className="w-4 h-4 text-[#138A52]" />
-              </Link>
-            </div>
           </div>
         </div>
       </div>
