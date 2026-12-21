@@ -1,12 +1,17 @@
-FROM python:3.12-slim
+FROM node:20-alpine
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-COPY app ./app
+COPY src ./src
+RUN mkdir -p uploads/documents && chown -R node:node /app
+USER node
 
-EXPOSE 8000
+EXPOSE 5001
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:5001/health || exit 1
+
+CMD ["node", "src/server.js"]
