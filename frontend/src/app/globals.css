@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 33% 97%;      /* #F6F8FB */
+    --foreground: 217 41% 15%;      /* #172337 */
+    --card: 0 0% 100%;              /* #FFFFFF */
+    --card-foreground: 217 41% 15%; /* #172337 */
+    --primary: 214 57% 18%;         /* #142B4A */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 51% 25%;       /* #203E63 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 216 25% 93%;
+    --muted-foreground: 220 13% 46%; /* #667085 */
+    --accent: 30 89% 55%;           /* #F28C28 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 64% 55%;       /* #D64545 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 26% 92%;          /* #E4E8EF */
+    --input: 218 22% 84%;
+    --ring: 214 57% 18%;
+    --radius: 0.625rem;
+
+    /* Semantic NyayaSetu Tokens */
+    --nyaya-navy: #142B4A;
+    --nyaya-navy-secondary: #203E63;
+    --nyaya-saffron: #F28C28;
+    --nyaya-green: #138A52;
+    --nyaya-bg: #F6F8FB;
+    --nyaya-surface: #FFFFFF;
+    --nyaya-text-primary: #172337;
+    --nyaya-text-secondary: #667085;
+    --nyaya-border: #E4E8EF;
+    --nyaya-success: #168653;
+    --nyaya-warning: #D99022;
+    --nyaya-error: #D64545;
+
+    /* Spacing Scale */
+    --gutter-x: clamp(1rem, 3vw, 2rem);
+    --section-y: clamp(3rem, 6vw, 5.5rem);
+    --card-pad: 1.5rem;
+    --form-gap: 1rem;
+  }
+
+  .dark {
+    --background: 215 48% 8%;
+    --foreground: 210 33% 96%;
+    --card: 215 44% 11%;
+    --card-foreground: 210 33% 96%;
+    --primary: 30 89% 55%;
+    --primary-foreground: 215 48% 8%;
+    --secondary: 213 42% 20%;
+    --secondary-foreground: 210 33% 96%;
+    --muted: 215 36% 16%;
+    --muted-foreground: 215 18% 70%;
+    --accent: 152 76% 31%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 32% 21%;
+    --input: 215 30% 24%;
+    --ring: 30 89% 55%;
+
+    --nyaya-bg: #0B1523;
+    --nyaya-surface: #111F33;
+    --nyaya-text-primary: #F1F5F9;
+    --nyaya-text-secondary: #A6B4C8;
+    --nyaya-border: #233856;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Typography Hierarchy */
+.text-display {
+  font-family: var(--font-plus-jakarta), var(--font-inter), var(--font-noto-sans), sans-serif;
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.text-h1 {
+  font-family: var(--font-plus-jakarta), var(--font-inter), var(--font-noto-sans), sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.text-h2 {
+  font-family: var(--font-plus-jakarta), var(--font-inter), var(--font-noto-sans), sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.text-h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.text-body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.text-caption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Surface & Brand Utilities */
+.surface-card {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgba(20, 43, 74, 0.04), 0 4px 16px -4px rgba(20, 43, 74, 0.06);
+}
+
+.tricolor-hairline {
+  background: linear-gradient(90deg, #F28C28 0%, #F28C28 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #138A52 66.66%, #138A52 100%);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 112, 133, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 112, 133, 0.6);
+}
